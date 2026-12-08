@@ -236,18 +236,25 @@
           </section>
 
           <section class="content-section" id="discover">
-            <div class="section-title-row"><div><span class="section-eyebrow">DESCUBRIMIENTO</span><h2>Explora QURUBLOCKS</h2><p>Encuentra experiencias que despierten tu imaginación.</p></div><span class="coming-tag">En desarrollo</span></div>
-            <div class="category-grid">
-              <a class="category-card category-blue" href="#discover"><span class="category-symbol">✦</span><strong>Aventura</strong><small>Mundos por descubrir</small></a>
-              <a class="category-card category-violet" href="#discover"><span class="category-symbol">▣</span><strong>Simulación</strong><small>Vive otras experiencias</small></a>
-              <a class="category-card category-cyan" href="#discover"><span class="category-symbol">⬡</span><strong>Construcción</strong><small>Crea a tu manera</small></a>
-              <a class="category-card category-orange" href="#discover"><span class="category-symbol">◎</span><strong>Rol</strong><small>Historias y comunidad</small></a>
+            <div class="section-title-row"><div><span class="section-eyebrow">DESCUBRIMIENTO</span><h2>Explora experiencias</h2><p>Encuentra tu próximo mundo y descubre lo que ha creado la comunidad.</p></div><span class="coming-tag" id="experienceCount">Cargando...</span></div>
+            <div class="explore-tools">
+              <input id="experienceSearch" type="search" placeholder="Buscar experiencias..." aria-label="Buscar experiencias">
+              <select id="experienceCategory" aria-label="Filtrar por categoría"><option value="Todas">Todas las categorías</option><option value="Aventura">Aventura</option><option value="Simulación">Simulación</option><option value="Construcción">Construcción</option><option value="Rol">Rol</option></select>
             </div>
+            <div class="category-grid">
+              <button type="button" class="category-card category-blue" data-category="Aventura"><span class="category-symbol">✦</span><strong>Aventura</strong><small>Mundos por descubrir</small></button>
+              <button type="button" class="category-card category-violet" data-category="Simulación"><span class="category-symbol">▣</span><strong>Simulación</strong><small>Vive otras experiencias</small></button>
+              <button type="button" class="category-card category-cyan" data-category="Construcción"><span class="category-symbol">⬡</span><strong>Construcción</strong><small>Crea a tu manera</small></button>
+              <button type="button" class="category-card category-orange" data-category="Rol"><span class="category-symbol">◎</span><strong>Rol</strong><small>Historias y comunidad</small></button>
+            </div>
+            <div class="section-title-row experience-list-heading"><div><span class="section-eyebrow">CATÁLOGO</span><h2>Experiencias disponibles</h2><p id="experienceStatus">Conectando con el catálogo...</p></div></div>
+            <div id="experienceGrid" class="experience-grid" aria-live="polite"></div>
+            <div id="experienceEmpty" class="empty-experiences" hidden><div class="empty-icon">▧</div><div><strong id="emptyExperienceTitle">Todavía no hay experiencias publicadas</strong><p id="emptyExperienceText">Cuando alguien publique una experiencia, aparecerá aquí.</p></div></div>
           </section>
 
           <section class="content-section" id="create">
-            <div class="section-title-row"><div><span class="section-eyebrow">PARA JUGAR</span><h2>Experiencias destacadas</h2><p>Cuando haya experiencias publicadas, aparecerán aquí.</p></div></div>
-            <div class="empty-experiences"><div class="empty-icon">▧</div><div><strong>¡Pronto habrá mundos aquí!</strong><p>Estamos preparando el catálogo de experiencias de QURUBLOCKS.</p></div></div>
+            <div class="section-title-row"><div><span class="section-eyebrow">CREACIÓN</span><h2>Crear experiencias</h2><p>Próximamente podrás publicar y administrar tus propios mundos desde aquí.</p></div></div>
+            <div class="empty-experiences"><div class="empty-icon">✚</div><div><strong>Tu espacio de creación</strong><p>Estamos preparando las herramientas para publicar experiencias.</p></div></div>
           </section>
 
           <section class="bottom-panels">
@@ -305,6 +312,11 @@
     .content-section{padding-top:38px}.section-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:17px}.section-eyebrow{color:#7e9ac7;font-size:.66rem;font-weight:900;letter-spacing:.14em}.section-title-row h2,.creator-panel h2,.profile-panel h2{font-size:1.42rem;letter-spacing:-.6px;margin:4px 0}.section-title-row p,.creator-panel p,.profile-panel p{margin:0;color:#8491a5;font-size:.86rem}.coming-tag{padding:7px 11px;border-radius:999px;background:#eaf2ff;color:#3972d1;font-size:.72rem;font-weight:800;white-space:nowrap}
     .category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.category-card{min-height:126px;border:1px solid #e7edf7;border-radius:17px;padding:17px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;transition:.18s ease}.category-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #254a8012;border-color:#cbdcf8}.category-symbol{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;font-size:1.2rem;margin-bottom:10px}.category-card strong{font-size:.9rem}.category-card small{color:#8a98ac;font-size:.74rem;margin-top:2px}.category-blue .category-symbol{background:#eaf2ff;color:#3476e8}.category-violet .category-symbol{background:#f1edff;color:#8062dc}.category-cyan .category-symbol{background:#e7f8fb;color:#2999ae}.category-orange .category-symbol{background:#fff2e7;color:#e58a3b}
     .empty-experiences{min-height:112px;border:1px dashed #d6e1f0;border-radius:17px;background:#fbfdff;display:flex;align-items:center;gap:16px;padding:22px}.empty-icon{width:47px;height:47px;border-radius:14px;background:#edf4ff;color:#5687d9;display:grid;place-items:center;font-size:1.5rem}.empty-experiences strong{font-size:.93rem}.empty-experiences p{margin:3px 0 0;color:#8997aa;font-size:.82rem}
+
+    .explore-tools{display:flex;gap:11px;margin:0 0 17px}.explore-tools input,.explore-tools select{min-height:44px;border:1px solid #dfe7f2;border-radius:12px;background:#fff;padding:0 14px;color:#34445d;font:inherit;outline:none}.explore-tools input{flex:1;min-width:150px}.explore-tools input:focus,.explore-tools select:focus{border-color:#6e9ce8;box-shadow:0 0 0 3px #3976dc18}.category-card{font:inherit;text-align:left;cursor:pointer}.category-card:focus-visible{outline:3px solid #8bb5fa;outline-offset:2px}.experience-list-heading{margin-top:32px}.experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.experience-card{overflow:hidden;border:1px solid #e5ebf5;border-radius:17px;background:#fff;transition:.18s ease}.experience-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #254a8012}.experience-cover{height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#dceaff,#8eb7f5 55%,#3c74d2);background-size:cover;background-position:center;color:#fff;font-size:3rem;font-weight:950}.experience-cover.has-cover{background-size:cover;background-position:center}.experience-details{padding:15px}.experience-category{display:inline-block;padding:5px 8px;border-radius:999px;background:#edf4ff;color:#3972d1;font-size:.68rem;font-weight:800}.experience-details h3{margin:9px 0 5px;font-size:1rem;color:#24334b}.experience-details p{min-height:38px;margin:0 0 10px;color:#7c8ba1;font-size:.8rem;line-height:1.5}.experience-details small{color:#9aa6b7;font-size:.72rem}.experience-grid:empty{display:none}
+    @media(max-width:950px){.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.explore-tools{flex-direction:column}.experience-grid{grid-template-columns:1fr}.experience-cover{height:165px}}
+
     .bottom-panels{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;padding-top:27px}.creator-panel,.profile-panel{border:1px solid #e7edf7;border-radius:18px;background:#fff;padding:21px;display:flex;align-items:center;gap:16px}.panel-icon{flex:0 0 45px;width:45px;height:45px;border-radius:14px;background:#edf4ff;color:#3976dc;display:grid;place-items:center;font-size:1.4rem}.creator-panel a{display:inline-block;margin-top:9px;color:#3270d8;font-size:.81rem;font-weight:800}.profile-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:15px}.platform-footer{text-align:center;color:#a0aabc;font-size:.73rem;padding:30px 0 8px}
     @media(max-width:1050px){.side-panel{width:210px}.platform-main{margin-left:210px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.banner-art{right:0;opacity:.7}}
     @media(max-width:760px){.side-panel{display:none}.platform-main{margin-left:0}.mobile-brand{display:flex}.platform-topbar{height:64px;padding:0 18px}.topbar-caption{display:none}.dashboard-content{padding:22px 16px}.welcome-banner{padding:30px 25px;min-height:250px}.banner-art{right:-95px;opacity:.28}.welcome-copy{max-width:100%}.bottom-panels{grid-template-columns:1fr}.topbar-user{font-size:.8rem}}
@@ -314,7 +326,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-    import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, serverTimestamp, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCBzuIU8xveGCNp0gjW2k-Mz2qPBhaQswI",
@@ -400,6 +412,93 @@
       }
     });
 
+
+    // Catálogo de experiencias publicadas en Firestore.
+    const experienceGrid = document.getElementById('experienceGrid');
+    const experienceSearch = document.getElementById('experienceSearch');
+    const experienceCategory = document.getElementById('experienceCategory');
+    const experienceStatus = document.getElementById('experienceStatus');
+    const experienceCount = document.getElementById('experienceCount');
+    const experienceEmpty = document.getElementById('experienceEmpty');
+    let publishedExperiences = [];
+
+    function renderExperiences() {
+      const term = experienceSearch.value.trim().toLocaleLowerCase('es');
+      const category = experienceCategory.value;
+      const filtered = publishedExperiences.filter((experience) => {
+        const matchesCategory = category === 'Todas' || experience.category === category;
+        const searchable = `${experience.title || ''} ${experience.description || ''} ${experience.creatorName || ''}`.toLocaleLowerCase('es');
+        return matchesCategory && searchable.includes(term);
+      });
+      experienceGrid.replaceChildren();
+      experienceCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'experiencia' : 'experiencias'}`;
+      experienceEmpty.hidden = filtered.length !== 0;
+      if (publishedExperiences.length === 0) {
+        document.getElementById('emptyExperienceTitle').textContent = 'Todavía no hay experiencias publicadas';
+        document.getElementById('emptyExperienceText').textContent = 'Cuando alguien publique una experiencia, aparecerá aquí.';
+      } else if (filtered.length === 0) {
+        document.getElementById('emptyExperienceTitle').textContent = 'No encontramos resultados';
+        document.getElementById('emptyExperienceText').textContent = 'Prueba con otro nombre o selecciona una categoría diferente.';
+      }
+      filtered.forEach((experience) => {
+        const card = document.createElement('article');
+        card.className = 'experience-card';
+        const cover = document.createElement('div');
+        cover.className = 'experience-cover';
+        if (typeof experience.imageUrl === 'string' && /^https:\/\//i.test(experience.imageUrl)) {
+          cover.style.backgroundImage = `linear-gradient(180deg, transparent, #10264c66), url("${experience.imageUrl.replace(/["\\]/g, '')}")`;
+          cover.classList.add('has-cover');
+        } else {
+          cover.textContent = 'Q';
+        }
+        const details = document.createElement('div');
+        details.className = 'experience-details';
+        const categoryLabel = document.createElement('span');
+        categoryLabel.className = 'experience-category';
+        categoryLabel.textContent = experience.category || 'General';
+        const title = document.createElement('h3');
+        title.textContent = experience.title || 'Experiencia sin título';
+        const description = document.createElement('p');
+        description.textContent = experience.description || 'El creador todavía no ha añadido una descripción.';
+        const creator = document.createElement('small');
+        creator.textContent = `Creado por ${experience.creatorName || 'Creador de QURUBLOCKS'}`;
+        details.append(categoryLabel, title, description, creator);
+        card.append(cover, details);
+        experienceGrid.append(card);
+      });
+    }
+
+    experienceSearch.addEventListener('input', renderExperiences);
+    experienceCategory.addEventListener('change', renderExperiences);
+    document.querySelectorAll('[data-category]').forEach((button) => {
+      button.addEventListener('click', () => {
+        experienceCategory.value = button.dataset.category;
+        renderExperiences();
+        document.getElementById('experienceGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    function listenToExperiences() {
+      experienceStatus.textContent = 'Conectando con el catálogo...';
+      const experiencesQuery = query(collection(db, 'experiences'), where('status', '==', 'published'));
+      onSnapshot(experiencesQuery, (snapshot) => {
+        publishedExperiences = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+        publishedExperiences.sort((a, b) => {
+          const aTime = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+          const bTime = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+          return bTime - aTime;
+        });
+        experienceStatus.textContent = 'Experiencias compartidas por la comunidad de QURUBLOCKS.';
+        renderExperiences();
+      }, (error) => {
+        console.error('Error al cargar experiencias:', error);
+        experienceStatus.textContent = 'No se pudo conectar con el catálogo.';
+        experienceEmpty.hidden = false;
+        document.getElementById('emptyExperienceTitle').textContent = 'No pudimos cargar las experiencias';
+        document.getElementById('emptyExperienceText').textContent = 'Revisa las reglas de Firestore y vuelve a intentarlo.';
+      });
+    }
+
     onAuthStateChanged(auth, (user) => {
       document.getElementById('sessionLoading').hidden = true;
       if (user) {
@@ -412,6 +511,7 @@
         document.getElementById('sideUsername').textContent = name;
         document.getElementById('sideAvatar').textContent = name.charAt(0).toUpperCase();
         document.getElementById('profileAvatar').textContent = name.charAt(0).toUpperCase();
+        listenToExperiences();
       } else {
         appScreen.hidden = true;
         authScreen.hidden = false;
