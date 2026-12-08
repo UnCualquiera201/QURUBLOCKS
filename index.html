@@ -208,7 +208,7 @@
         <a class="dashboard-card" href="#discover" id="discover"><div class="feature-icon">▦</div><h2>Explorar experiencias</h2><p>Descubre mundos y experiencias creadas por la comunidad.</p><span class="card-link">Explorar →</span></a>
         <a class="dashboard-card" href="#create" id="create"><div class="feature-icon">✚</div><h2>Crear</h2><p>Empieza a desarrollar tu propia experiencia.</p><span class="card-link">Crear →</span></a>
         <a class="dashboard-card" href="#community" id="community"><div class="feature-icon">◎</div><h2>Comunidad</h2><p>Muy pronto podrás conectar con otros creadores.</p><span class="card-link">Próximamente</span></a>
-        <article class="dashboard-card profile-card"><div class="feature-icon">◉</div><h2>Tu perfil</h2><p id="profileEmail"></p><span class="profile-note">Tu cuenta QURUBLOCKS</span></article>
+        <article class="dashboard-card profile-card"><div class="feature-icon">◉</div><h2>Tu perfil</h2><p id="profileUsername"></p><span class="profile-note">Nombre de usuario</span></article>
       </section>
       <p class="development-note">QURUBLOCKS está en desarrollo. Algunas secciones todavía no están disponibles.</p>
     </main>
@@ -330,10 +330,10 @@
       if (user) {
         authScreen.hidden = true;
         appScreen.hidden = false;
-        const name = user.displayName || user.email?.split('@')[0] || 'creador';
+        const name = user.displayName || 'creador';
         document.getElementById('welcomeName').textContent = name;
         document.getElementById('userGreeting').textContent = name;
-        document.getElementById('profileEmail').textContent = user.email || '';
+        document.getElementById('profileUsername').textContent = name;
       } else {
         appScreen.hidden = true;
         authScreen.hidden = false;
@@ -347,4 +347,3 @@
   </script>
 </body>
 </html>
-
