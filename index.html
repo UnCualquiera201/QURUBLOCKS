@@ -116,21 +116,6 @@
     .feature-icon { width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-size:1.25rem;font-weight:900; }
     .feature h3 { margin:19px 0 7px; font-size:1.12rem; }
     .feature p { margin:0;color:var(--muted);font-size:.94rem; }
-
-    /* Catálogo de experiencias */
-    .catalog-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
-    .catalog-search { width:min(100%,420px); display:flex; align-items:center; gap:10px; padding:13px 16px; border:1px solid var(--line); border-radius:13px; background:#f8fbff; color:#8a98ad; }
-    .catalog-search input { width:100%; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; }
-    .catalog-search input::placeholder { color:#8a98ad; }
-    .catalog-count { color:var(--muted); font-size:.88rem; white-space:nowrap; }
-    .catalog-empty { min-height:290px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:38px 22px; border:1px dashed #cbdaf0; border-radius:22px; background:linear-gradient(180deg,#fbfdff,#f6f9ff); text-align:center; }
-    .catalog-empty-icon { width:68px; height:68px; display:grid; place-items:center; border-radius:21px; margin-bottom:18px; background:#eaf2ff; color:var(--blue); font-size:2rem; }
-    .catalog-empty h3 { margin:0 0 8px; font-size:1.25rem; }
-    .catalog-empty p { max-width:470px; margin:0; color:var(--muted); }
-    .catalog-status { display:inline-flex; align-items:center; gap:7px; margin-bottom:13px; padding:6px 11px; border-radius:999px; background:#eff6ff; color:#2563eb; font-size:.76rem; font-weight:800; }
-    .catalog-status-dot { width:7px; height:7px; border-radius:50%; background:#3b82f6; }
-    @media (max-width:560px) { .catalog-toolbar { align-items:stretch; flex-direction:column; } .catalog-count { white-space:normal; } }
-
     .steps { display:grid;grid-template-columns:repeat(3,1fr);gap:22px; }
     .step { padding:5px 12px; }
     .step-number { color:#9bbcf9;font-size:2rem;font-weight:850;letter-spacing:-1px; }
@@ -177,148 +162,189 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="#inicio" aria-label="QURUBLOCKS, inicio">
-        <span class="brand-mark">Q</span><span>QURUBLOCKS</span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#explorar">Explorar</a>
-        <a href="#crear">Crear</a>
-        <a href="#comunidad">Comunidad</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="btn btn-outline" data-not-ready>Iniciar sesión</button>
-        <a class="btn btn-primary" href="#explorar">Descubrir</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span> Un universo de posibilidades</div>
-          <h1>Tu imaginación.<br><span>Tu mundo.</span></h1>
-          <p class="hero-copy">Juega experiencias creadas por otros, construye tus propios mundos y comparte tus ideas con una comunidad de creadores.</p>
-          <div class="hero-buttons">
-            <a class="btn btn-primary" href="#explorar">Explorar experiencias <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#crear">Quiero crear</a>
-          </div>
-          <p class="hero-note">QURUBLOCKS está en desarrollo. Muy pronto comenzará esta aventura.</p>
-          <div class="trust-row">
-            <span>✦ <b>Juega</b> a tu manera</span>
-            <span>✧ <b>Crea</b> sin límites</span>
-            <span>◎ <b>Comparte</b> con otros</span>
-          </div>
-        </div>
-        <div class="preview-wrap" aria-label="Ilustración de bloques de construcción">
-          <div class="preview-glow"></div>
-          <div class="preview-card">
-            <div class="preview-head">
-              <div class="brand"><span class="brand-mark">Q</span><span style="font-size:.9rem">QURUBLOCKS</span></div>
-              <div class="preview-dots"><i></i><i></i><i></i></div>
-            </div>
-            <div class="game-scene">
-              <div class="sun"></div><div class="cloud"></div>
-              <div class="block-world"></div>
-              <div class="block b1"></div><div class="block b2"></div><div class="block b3"></div><div class="block b4"></div>
-              <div class="scene-caption">TU PRÓXIMA AVENTURA</div>
-            </div>
-            <div class="preview-footer">
-              <div><div class="preview-title">Un mundo por descubrir</div><div class="preview-sub">Construye tu propia experiencia</div></div>
-              <div class="play">▶</div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div id="authScreen" class="auth-shell">
+    <div class="auth-brand"><span class="brand-mark">Q</span><span>QURUBLOCKS</span></div>
+    <section class="auth-card" aria-labelledby="authTitle">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Tu universo comienza aquí</div>
+      <h1 id="authTitle" style="font-size:clamp(2rem,5vw,2.7rem);letter-spacing:-1.8px;margin:18px 0 8px">Crea tu cuenta</h1>
+      <p id="authSubtitle" class="hero-copy" style="font-size:1rem;margin:0 0 24px">Únete a QURUBLOCKS para descubrir, crear y compartir experiencias.</p>
+      <form id="registerForm" class="auth-form">
+        <label for="regName">Nombre de usuario</label>
+        <input id="regName" name="username" type="text" minlength="3" maxlength="20" autocomplete="username" placeholder="Tu nombre de usuario" required>
+        <label for="regEmail">Correo electrónico</label>
+        <input id="regEmail" name="email" type="email" autocomplete="email" placeholder="correo@ejemplo.com" required>
+        <label for="regPassword">Contraseña</label>
+        <input id="regPassword" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
+        <button class="btn btn-primary auth-submit" type="submit">Crear cuenta</button>
+      </form>
+      <form id="loginForm" class="auth-form" hidden>
+        <label for="loginEmail">Correo electrónico</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="correo@ejemplo.com" required>
+        <label for="loginPassword">Contraseña</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+        <button class="btn btn-primary auth-submit" type="submit">Iniciar sesión</button>
+      </form>
+      <p class="auth-switch" id="switchText">¿Ya tienes una cuenta? <button type="button" class="text-button" id="showLogin">Inicia sesión</button></p>
+      <p class="auth-error" id="authMessage" role="status" aria-live="polite"></p>
+      <p class="auth-legal">Al continuar, aceptas utilizar QURUBLOCKS de forma responsable.</p>
     </section>
+  </div>
 
-    <section class="section" id="explorar">
-      <div class="container">
-        <div class="section-heading">
-          <div class="kicker">Catálogo</div>
-          <h2>Explora experiencias</h2>
-          <p>Descubre mundos creados por la comunidad QURUBLOCKS. Las experiencias publicadas aparecerán aquí.</p>
-        </div>
-        <div class="catalog-toolbar">
-          <label class="catalog-search" aria-label="Buscar experiencias">
-            <span aria-hidden="true">⌕</span>
-            <input type="search" placeholder="Buscar experiencias..." disabled aria-disabled="true">
-          </label>
-          <span class="catalog-count">0 experiencias publicadas</span>
-        </div>
-        <div class="catalog-empty">
-          <div class="catalog-empty-icon" aria-hidden="true">▦</div>
-          <div class="catalog-status"><span class="catalog-status-dot"></span> Catálogo en preparación</div>
-          <h3>Aún no hay experiencias</h3>
-          <p>Estamos preparando este espacio. Cuando se publiquen las primeras experiencias, podrás descubrirlas y abrirlas desde aquí.</p>
-        </div>
+  <div id="appScreen" hidden>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="#home"><span class="brand-mark">Q</span><span>QURUBLOCKS</span></a>
+        <nav class="nav-links app-nav" aria-label="Navegación principal">
+          <a href="#home" class="active">Inicio</a><a href="#discover">Explorar</a><a href="#create">Crear</a><a href="#community">Comunidad</a>
+        </nav>
+        <div class="nav-actions"><span class="user-chip" id="userGreeting"></span><button class="btn btn-outline" id="logoutButton" type="button">Cerrar sesión</button></div>
       </div>
-    </section>
-
-    <section class="section section-alt" id="crear">
-      <div class="container">
-        <div class="section-heading">
-          <div class="kicker">Crea</div>
-          <h2>De una idea a un mundo jugable</h2>
-          <p>QURUBLOCKS busca ofrecer herramientas para que tanto principiantes como creadores avanzados puedan desarrollar sus propias experiencias.</p>
-        </div>
-        <div class="steps">
-          <article class="step"><div class="step-number">01</div><h3>Imagina</h3><p>Piensa en el mundo, los personajes y las reglas de tu experiencia.</p></article>
-          <article class="step"><div class="step-number">02</div><h3>Construye</h3><p>Utiliza herramientas de creación sencillas o funciones avanzadas para dar forma a tu idea.</p></article>
-          <article class="step"><div class="step-number">03</div><h3>Comparte</h3><p>Publica tu creación para que otros puedan descubrirla y jugarla.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="comunidad">
-      <div class="container">
-        <div class="cta">
-          <div class="kicker" style="color:#dbeafe">La comunidad QURUBLOCKS</div>
-          <h2>Las grandes ideas se comparten.</h2>
-          <p>Un espacio para descubrir creadores, compartir experiencias y formar parte de un universo que crece con sus jugadores.</p>
-          <button class="btn" data-not-ready>Próximamente</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <a class="brand" href="#inicio"><span class="brand-mark">Q</span><span>QURUBLOCKS</span></a>
-      <span>© <span id="year"></span> QURUBLOCKS. Proyecto en desarrollo.</span>
-      <div class="footer-links"><a href="#inicio">Inicio</a><a href="#crear">Crear</a><a href="#comunidad">Comunidad</a></div>
-    </div>
-  </footer>
+    </header>
+    <main class="container dashboard">
+      <section class="dashboard-welcome" id="home">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span> Plataforma QURUBLOCKS</div><h1>¡Hola, <span id="welcomeName">creador</span>!</h1><p class="hero-copy">¿Qué te gustaría hacer hoy?</p></div>
+      </section>
+      <section class="dashboard-grid" aria-label="Secciones de QURUBLOCKS">
+        <a class="dashboard-card" href="#discover" id="discover"><div class="feature-icon">▦</div><h2>Explorar experiencias</h2><p>Descubre mundos y experiencias creadas por la comunidad.</p><span class="card-link">Explorar →</span></a>
+        <a class="dashboard-card" href="#create" id="create"><div class="feature-icon">✚</div><h2>Crear</h2><p>Empieza a desarrollar tu propia experiencia.</p><span class="card-link">Crear →</span></a>
+        <a class="dashboard-card" href="#community" id="community"><div class="feature-icon">◎</div><h2>Comunidad</h2><p>Muy pronto podrás conectar con otros creadores.</p><span class="card-link">Próximamente</span></a>
+        <article class="dashboard-card profile-card"><div class="feature-icon">◉</div><h2>Tu perfil</h2><p id="profileEmail"></p><span class="profile-note">Tu cuenta QURUBLOCKS</span></article>
+      </section>
+      <p class="development-note">QURUBLOCKS está en desarrollo. Algunas secciones todavía no están disponibles.</p>
+    </main>
+  </div>
   <div class="notice" id="notice" role="status" aria-live="polite"></div>
 
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.textContent = open ? '✕' : '☰';
+  <style>
+    [hidden]{display:none!important}
+    .auth-shell{min-height:100vh;padding:35px 18px 60px;background:radial-gradient(ellipse at 75% 15%,#eaf2ff 0,rgba(234,242,255,0) 40%),#f8fbff;display:flex;flex-direction:column;align-items:center}
+    .auth-brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.7px;font-size:1.2rem;margin:12px 0 28px}
+    .auth-card{width:min(100%,460px);padding:34px;border:1px solid var(--line);border-radius:24px;background:white;box-shadow:var(--shadow)}
+    .auth-form{display:grid;gap:10px}.auth-form label{font-weight:700;font-size:.9rem;margin-top:7px}
+    .auth-form input{width:100%;padding:13px 14px;border:1px solid #dbe5f2;border-radius:11px;font:inherit;outline:none;background:#fff}
+    .auth-form input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.11)}
+    .auth-submit{width:100%;margin-top:13px;min-height:47px}
+    .auth-switch{text-align:center;color:var(--muted);font-size:.92rem;margin:22px 0 0}
+    .text-button{border:0;background:none;color:var(--blue);font:inherit;font-weight:750;cursor:pointer;padding:0}
+    .auth-error{min-height:20px;color:#c2410c;font-size:.88rem;text-align:center;margin:12px 0 0}
+    .auth-legal,.development-note{color:#8794a8;font-size:.8rem;text-align:center;margin:18px 0 0}
+    .dashboard{padding-top:58px;padding-bottom:70px}.dashboard-welcome{padding:32px 0 35px}.dashboard-welcome h1{font-size:clamp(2.3rem,5vw,3.5rem);letter-spacing:-2px;margin:20px 0 10px}.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .dashboard-card{display:block;padding:27px;border:1px solid var(--line);border-radius:20px;background:#fff;transition:.18s ease;min-height:205px}
+    .dashboard-card:hover{transform:translateY(-3px);border-color:#cbdcf8;box-shadow:var(--shadow)}
+    .dashboard-card h2{font-size:1.25rem;letter-spacing:-.5px;margin:17px 0 7px}.dashboard-card p{color:var(--muted);margin:0;font-size:.94rem}.card-link{display:inline-block;color:var(--blue);font-weight:750;margin-top:18px;font-size:.9rem}.profile-note{display:inline-block;margin-top:18px;color:#8190a7;font-size:.85rem}.user-chip{font-size:.9rem;color:#52627b;font-weight:700}
+    .app-nav{display:flex}.app-nav a.active{color:var(--blue)}
+    @media(max-width:850px){.app-nav{display:none}.dashboard-grid{grid-template-columns:1fr 1fr}.user-chip{display:none}}
+    @media(max-width:560px){.auth-card{padding:25px 20px}.dashboard{padding-top:30px}.dashboard-grid{grid-template-columns:1fr}.dashboard-card{min-height:0}.nav-actions{gap:5px}.nav-actions .btn{padding:9px 11px;font-size:.85rem}}
+  </style>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCBzuIU8xveGCNp0gjW2k-Mz2qPBhaQswI",
+      authDomain: "qurublocks.firebaseapp.com",
+      projectId: "qurublocks",
+      storageBucket: "qurublocks.firebasestorage.app",
+      messagingSenderId: "727214066809",
+      appId: "1:727214066809:web:70862d2f05146a075598a8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const authScreen = document.getElementById('authScreen');
+    const appScreen = document.getElementById('appScreen');
+    const registerForm = document.getElementById('registerForm');
+    const loginForm = document.getElementById('loginForm');
+    const authTitle = document.getElementById('authTitle');
+    const authSubtitle = document.getElementById('authSubtitle');
+    const authMessage = document.getElementById('authMessage');
+    const switchText = document.getElementById('switchText');
+    let mode = 'register';
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const registering = mode === 'register';
+      registerForm.hidden = !registering;
+      loginForm.hidden = registering;
+      authTitle.textContent = registering ? 'Crea tu cuenta' : 'Bienvenido de nuevo';
+      authSubtitle.textContent = registering ? 'Únete a QURUBLOCKS para descubrir, crear y compartir experiencias.' : 'Inicia sesión para continuar en QURUBLOCKS.';
+      switchText.innerHTML = registering
+        ? '¿Ya tienes una cuenta? <button type="button" class="text-button" id="showLogin">Inicia sesión</button>'
+        : '¿Todavía no tienes cuenta? <button type="button" class="text-button" id="showRegister">Regístrate</button>';
+      document.getElementById(registering ? 'showLogin' : 'showRegister').addEventListener('click', () => { authMessage.textContent = ''; setMode(registering ? 'login' : 'register'); });
+      authMessage.textContent = '';
+    }
+    document.getElementById('showLogin').addEventListener('click', () => setMode('login'));
+
+    function friendlyError(error) {
+      const messages = {
+        'auth/email-already-in-use': 'Ese correo ya tiene una cuenta. Inicia sesión.',
+        'auth/invalid-email': 'Escribe un correo electrónico válido.',
+        'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.',
+        'auth/invalid-credential': 'El correo o la contraseña no son correctos.',
+        'auth/too-many-requests': 'Demasiados intentos. Espera un momento y vuelve a intentarlo.'
+      };
+      return messages[error.code] || 'No se pudo completar la operación. Revisa los datos e inténtalo otra vez.';
+    }
+
+    registerForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = registerForm.querySelector('button[type="submit"]');
+      const username = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      if (username.length < 3) { authMessage.textContent = 'El nombre de usuario debe tener al menos 3 caracteres.'; return; }
+      button.disabled = true; button.textContent = 'Creando cuenta…'; authMessage.textContent = '';
+      try {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(credential.user, { displayName: username });
+        await setDoc(doc(db, 'users', credential.user.uid), {
+          username,
+          email,
+          createdAt: serverTimestamp()
+        });
+      } catch (error) {
+        authMessage.textContent = friendlyError(error);
+        button.disabled = false; button.textContent = 'Crear cuenta';
+      }
     });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.textContent = '☰';
-    }));
-    const notice = document.getElementById('notice');
-    let noticeTimer;
-    document.querySelectorAll('[data-not-ready]').forEach(button => {
-      button.addEventListener('click', () => {
-        notice.textContent = 'El sistema de cuentas estará disponible en una próxima etapa.';
-        notice.classList.add('show');
-        clearTimeout(noticeTimer);
-        noticeTimer = setTimeout(() => notice.classList.remove('show'), 3000);
-      });
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = loginForm.querySelector('button[type="submit"]');
+      button.disabled = true; button.textContent = 'Iniciando sesión…'; authMessage.textContent = '';
+      try {
+        await signInWithEmailAndPassword(auth,
+          document.getElementById('loginEmail').value.trim(),
+          document.getElementById('loginPassword').value);
+      } catch (error) {
+        authMessage.textContent = friendlyError(error);
+        button.disabled = false; button.textContent = 'Iniciar sesión';
+      }
     });
-    document.getElementById('year').textContent = new Date().getFullYear();
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authScreen.hidden = true;
+        appScreen.hidden = false;
+        const name = user.displayName || user.email?.split('@')[0] || 'creador';
+        document.getElementById('welcomeName').textContent = name;
+        document.getElementById('userGreeting').textContent = name;
+        document.getElementById('profileEmail').textContent = user.email || '';
+      } else {
+        appScreen.hidden = true;
+        authScreen.hidden = false;
+      }
+    });
+
+    document.getElementById('logoutButton').addEventListener('click', async () => {
+      await signOut(auth);
+      setMode('login');
+    });
   </script>
 </body>
 </html>
+
