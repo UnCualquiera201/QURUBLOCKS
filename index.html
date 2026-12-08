@@ -116,6 +116,21 @@
     .feature-icon { width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-size:1.25rem;font-weight:900; }
     .feature h3 { margin:19px 0 7px; font-size:1.12rem; }
     .feature p { margin:0;color:var(--muted);font-size:.94rem; }
+
+    /* Catálogo de experiencias */
+    .catalog-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
+    .catalog-search { width:min(100%,420px); display:flex; align-items:center; gap:10px; padding:13px 16px; border:1px solid var(--line); border-radius:13px; background:#f8fbff; color:#8a98ad; }
+    .catalog-search input { width:100%; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; }
+    .catalog-search input::placeholder { color:#8a98ad; }
+    .catalog-count { color:var(--muted); font-size:.88rem; white-space:nowrap; }
+    .catalog-empty { min-height:290px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:38px 22px; border:1px dashed #cbdaf0; border-radius:22px; background:linear-gradient(180deg,#fbfdff,#f6f9ff); text-align:center; }
+    .catalog-empty-icon { width:68px; height:68px; display:grid; place-items:center; border-radius:21px; margin-bottom:18px; background:#eaf2ff; color:var(--blue); font-size:2rem; }
+    .catalog-empty h3 { margin:0 0 8px; font-size:1.25rem; }
+    .catalog-empty p { max-width:470px; margin:0; color:var(--muted); }
+    .catalog-status { display:inline-flex; align-items:center; gap:7px; margin-bottom:13px; padding:6px 11px; border-radius:999px; background:#eff6ff; color:#2563eb; font-size:.76rem; font-weight:800; }
+    .catalog-status-dot { width:7px; height:7px; border-radius:50%; background:#3b82f6; }
+    @media (max-width:560px) { .catalog-toolbar { align-items:stretch; flex-direction:column; } .catalog-count { white-space:normal; } }
+
     .steps { display:grid;grid-template-columns:repeat(3,1fr);gap:22px; }
     .step { padding:5px 12px; }
     .step-number { color:#9bbcf9;font-size:2rem;font-weight:850;letter-spacing:-1px; }
@@ -224,26 +239,22 @@
     <section class="section" id="explorar">
       <div class="container">
         <div class="section-heading">
-          <div class="kicker">Descubre</div>
-          <h2>Siempre hay un mundo nuevo</h2>
-          <p>Explora experiencias diferentes, encuentra tus favoritas y descubre lo que la comunidad está creando.</p>
+          <div class="kicker">Catálogo</div>
+          <h2>Explora experiencias</h2>
+          <p>Descubre mundos creados por la comunidad QURUBLOCKS. Las experiencias publicadas aparecerán aquí.</p>
         </div>
-        <div class="feature-grid">
-          <article class="feature">
-            <div class="feature-icon">▦</div>
-            <h3>Experiencias variadas</h3>
-            <p>Descubre mundos de aventura, simulación, exploración y muchos otros estilos.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">☆</div>
-            <h3>Tus favoritos</h3>
-            <p>Guarda las experiencias que más te gustan y vuelve a ellas cuando quieras.</p>
-          </article>
-          <article class="feature">
-            <div class="feature-icon">⌕</div>
-            <h3>Encuentra algo nuevo</h3>
-            <p>Explora creaciones de la comunidad y encuentra tu próxima aventura.</p>
-          </article>
+        <div class="catalog-toolbar">
+          <label class="catalog-search" aria-label="Buscar experiencias">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" placeholder="Buscar experiencias..." disabled aria-disabled="true">
+          </label>
+          <span class="catalog-count">0 experiencias publicadas</span>
+        </div>
+        <div class="catalog-empty">
+          <div class="catalog-empty-icon" aria-hidden="true">▦</div>
+          <div class="catalog-status"><span class="catalog-status-dot"></span> Catálogo en preparación</div>
+          <h3>Aún no hay experiencias</h3>
+          <p>Estamos preparando este espacio. Cuando se publiquen las primeras experiencias, podrás descubrirlas y abrirlas desde aquí.</p>
         </div>
       </div>
     </section>
